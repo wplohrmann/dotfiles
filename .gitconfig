@@ -5,3 +5,5 @@
     autoSetupRemote = True
 [core]
 	excludesfile = ~/.gitignore
+[rebase]
+	updateRefs = true

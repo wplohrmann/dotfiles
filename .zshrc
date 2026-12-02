@@ -104,7 +104,15 @@ export PATH="$HOME/.local/bin:$PATH"
 
 export PATH="$HOME/.cargo/bin:$PATH"
 
-# ncb shell completion
-if command -v ncb >/dev/null 2>&1; then
-  eval "$(ncb completions zsh)"
-fi
+
+alias md='cmux open'
+
+
+# Claude Code: use the personal account under ~/src/personal
+claude() {
+  if [[ -z $CLAUDE_CONFIG_DIR && "$PWD/" == "$HOME/src/personal/"* ]]; then
+    CLAUDE_CONFIG_DIR="$HOME/.claude-personal" command claude "$@"
+  else
+    command claude "$@"
+  fi
+}
